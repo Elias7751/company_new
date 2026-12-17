@@ -844,6 +844,86 @@ export default function DashboardPage() {
 
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto w-full p-6 sm:p-8 flex flex-col gap-8 flex-1">
+        {/* Executive KPI Overview */}
+        <section aria-label="ملخص الأداء" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab("projects")}
+            className="text-start rounded-[1.5rem] apple-glass-card border-hairline p-5 hover:border-secondary/40 transition-all group"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-mono text-on-surface-variant">المشاريع</span>
+              <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
+                <Layers className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="text-2xl font-bold text-white font-display-hero">{projectsAr.length}</div>
+            <div className="text-[11px] text-on-surface-variant mt-1">مشاريع منشورة في المعرض</div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("services")}
+            className="text-start rounded-[1.5rem] apple-glass-card border-hairline p-5 hover:border-secondary/40 transition-all group"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-mono text-on-surface-variant">الخدمات</span>
+              <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-105 transition-transform">
+                <Star className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="text-2xl font-bold text-white font-display-hero">{servicesAr.length}</div>
+            <div className="text-[11px] text-on-surface-variant mt-1">خدمات تقنية نشطة</div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("messages")}
+            className="text-start rounded-[1.5rem] apple-glass-card border-hairline p-5 hover:border-secondary/40 transition-all group"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-mono text-on-surface-variant">رسائل العملاء</span>
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                <Mail className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-white font-display-hero">{contacts.length}</span>
+              {contacts.filter((c) => c.status === "new").length > 0 && (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                  {contacts.filter((c) => c.status === "new").length} جديد
+                </span>
+              )}
+            </div>
+            <div className="text-[11px] text-on-surface-variant mt-1">استفسارات نموذج التواصل</div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("ai");
+              loadAiConversations();
+            }}
+            className="text-start rounded-[1.5rem] apple-glass-card border-hairline p-5 hover:border-secondary/40 transition-all group"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-mono text-on-surface-variant">المساعد الذكي</span>
+              <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                <Bot className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-white font-display-hero">{conversations.length}</span>
+              {unreadConversations > 0 && (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">
+                  {unreadConversations} غير مقروء
+                </span>
+              )}
+            </div>
+            <div className="text-[11px] text-on-surface-variant mt-1">محادثات العملاء المؤرشفة</div>
+          </button>
+        </section>
+
         {/* System status — explains why a save or DB archive may fail */}
         <div className="rounded-[1.5rem] apple-glass-card border-hairline p-4 sm:p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
